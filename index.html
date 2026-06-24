@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yashini Weerasekara — Full-Stack Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>
+  (function(){
+    try{
+      var saved = localStorage.getItem('yw-theme');
+      var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var theme = saved || (prefersDark ? 'dark' : 'light');
+      if(theme === 'dark'){ document.documentElement.setAttribute('data-theme','dark'); }
+    }catch(e){}
+  })();
+</script>
+<style>
+  :root{
+    --paper:#FAF8F4;
+    --paper-warm:#F3EEE5;
+    --ink:#1C1E22;
+    --ink-soft:#4A4D54;
+    --rust:#C1602E;
+    --rust-deep:#9C4A22;
+    --sage:#74835F;
+    --sage-pale:#E4E8DC;
+    --line:#DDD7CB;
+    --card:#FFFFFF;
+    --tint-rose:#EFE2DC;
+    --tint-blue:#E3E6F2;
+    --card-hover-shadow:rgba(28,30,34,0.14);
+    --hero-shadow:rgba(28,30,34,0.25);
+    --nav-bg:rgba(250,248,244,0.85);
+    --max:1120px;
+    color-scheme:light;
+  }
+  html[data-theme="dark"]{
+    --paper:#15171B;
+    --paper-warm:#1C1F25;
+    --ink:#EFEDE7;
+    --ink-soft:#A8ACB4;
+    --rust:#E0814A;
+    --rust-deep:#F0A06C;
+    --sage:#9CAD8A;
+    --sage-pale:#2A3326;
+    --line:#33363D;
+    --card:#1E2026;
+    --tint-rose:#2E2521;
+    --tint-blue:#1F232E;
+    --card-hover-shadow:rgba(0,0,0,0.45);
+    --hero-shadow:rgba(0,0,0,0.55);
+    --nav-bg:rgba(21,23,27,0.85);
+    color-scheme:dark;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+    transition:background .35s ease, color .35s ease;
+  }
+  ::selection{background:var(--rust);color:var(--paper);}
+
+  a{color:inherit;text-decoration:none;}
+  img{display:block;max-width:100%;}
+
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 32px;}
+
+  h1,h2,h3,h4{font-family:'Fraunces',serif;font-weight:600;letter-spacing:-0.01em;}
+
+  /* Focus visibility */
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--rust);
+    outline-offset:3px;
+    border-radius:2px;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important;animation-iteration-count:1 !important;transition-duration:0.01ms !important;scroll-behavior:auto !important;}
+  }
+
+  /* ---------- NAV ---------- */
+  .nav{
+    position:fixed;top:0;left:0;right:0;
+    z-index:100;
+    background:var(--nav-bg);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid transparent;
+    transition:border-color .3s ease, box-shadow .3s ease, background .35s ease;
+  }
+  .nav.scrolled{
+    border-bottom:1px solid var(--line);
+    box-shadow:0 1px 24px rgba(0,0,0,0.04);
+  }
+  .nav-inner{
+    max-width:var(--max);margin:0 auto;padding:18px 32px;
+    display:flex;align-items:center;justify-content:space-between;
+    gap:20px;
+  }
+  .nav-mark{
+    font-family:'Fraunces',serif;font-weight:600;font-size:19px;
+    display:flex;align-items:baseline;gap:6px;
+    white-space:nowrap;
+  }
+  .nav-mark .dot{color:var(--rust);}
+  .nav-links{display:flex;gap:36px;font-size:14.5px;font-weight:500;}
+  .nav-right{display:flex;align-items:center;gap:14px;}
+  .nav-links a{
+    color:var(--ink-soft);position:relative;padding:4px 0;
+    transition:color .2s ease;
+  }
+  .nav-links a::after{
+    content:'';position:absolute;left:0;bottom:-2px;width:0;height:1.5px;
+    background:var(--rust);transition:width .25s ease;
+  }
+  .nav-links a:hover{color:var(--ink);}
+  .nav-links a:hover::after{width:100%;}
+  .nav-cta{
+    font-size:13.5px;font-weight:600;padding:9px 18px;
+    border:1.5px solid var(--ink);border-radius:100px;
+    transition:background .2s ease, color .2s ease, border-color .2s ease;
+  }
+  .nav-cta:hover{background:var(--ink);color:var(--paper);}
+  .nav-toggle{display:none;}
+
+  .theme-toggle{
+    width:40px;height:40px;border-radius:50%;
+    border:1.5px solid var(--line);
+    background:var(--card);
+    display:flex;align-items:center;justify-content:center;
+    cursor:pointer;flex-shrink:0;
+    transition:border-color .2s ease, transform .2s ease, background .35s ease;
+    position:relative;
+  }
+  .theme-toggle:hover{border-color:var(--rust);transform:rotate(15deg);}
+  .theme-toggle svg{width:18px;height:18px;stroke:var(--ink);transition:opacity .2s ease, transform .4s ease;}
+  .theme-toggle .icon-sun{position:absolute;opacity:0;transform:scale(.5) rotate(-90deg);}
+  .theme-toggle .icon-moon{opacity:1;transform:scale(1) rotate(0);}
+  html[data-theme="dark"] .theme-toggle .icon-sun{opacity:1;transform:scale(1) rotate(0);}
+  html[data-theme="dark"] .theme-toggle .icon-moon{opacity:0;transform:scale(.5) rotate(90deg);}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    padding:168px 0 100px;
+    overflow:hidden;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.15fr 0.85fr;
+    gap:64px;
+    align-items:center;
+  }
+  .hero-eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12.5px;letter-spacing:0.08em;text-transform:uppercase;
+    color:var(--rust-deep);
+    display:flex;align-items:center;gap:10px;
+    margin-bottom:22px;
+    opacity:0;animation:riseIn .7s ease forwards;
+    animation-delay:.05s;
+  }
+  .hero-eyebrow::before{
+    content:'';width:7px;height:7px;border-radius:50%;background:var(--rust);
+    box-shadow:0 0 0 3px var(--sage-pale);
+  }
+  .hero h1{
+    font-size:clamp(40px,5.4vw,68px);
+    line-height:1.05;
+    font-weight:600;
+    margin-bottom:24px;
+    opacity:0;animation:riseIn .7s ease forwards;
+    animation-delay:.15s;
+  }
+  .hero h1 em{
+    font-style:italic;font-weight:500;color:var(--rust-deep);
+  }
+  .hero-sub{
+    font-size:18px;color:var(--ink-soft);max-width:520px;
+    margin-bottom:36px;
+    opacity:0;animation:riseIn .7s ease forwards;
+    animation-delay:.25s;
+  }
+  .hero-actions{
+    display:flex;gap:14px;flex-wrap:wrap;
+    opacity:0;animation:riseIn .7s ease forwards;
+    animation-delay:.35s;
+  }
+  .btn{
+    font-family:'Inter',sans-serif;
+    font-size:14.5px;font-weight:600;
+    padding:14px 26px;border-radius:100px;
+    display:inline-flex;align-items:center;gap:8px;
+    transition:transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s ease, background .25s ease, color .25s ease;
+    cursor:pointer;border:none;
+  }
+  .btn-primary{
+    background:var(--ink);color:var(--paper);
+  }
+  .btn-primary:hover{
+    transform:translateY(-2px);
+    box-shadow:0 10px 24px var(--card-hover-shadow);
+  }
+  .btn-ghost{
+    background:transparent;color:var(--ink);border:1.5px solid var(--line);
+  }
+  .btn-ghost:hover{
+    border-color:var(--ink);transform:translateY(-2px);
+  }
+
+  .hero-portrait{
+    position:relative;
+    opacity:0;animation:riseIn .8s ease forwards;
+    animation-delay:.2s;
+  }
+  .portrait-frame{
+    position:relative;
+    border-radius:18px;
+    overflow:hidden;
+    aspect-ratio:3/4;
+    background:var(--paper-warm);
+    box-shadow:0 30px 60px -20px var(--hero-shadow);
+  }
+  .portrait-frame img{
+    width:100%;height:100%;object-fit:cover;
+  }
+  .portrait-tag{
+    position:absolute;
+    bottom:-18px;left:-18px;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:14px 18px;
+    box-shadow:0 16px 32px -8px var(--card-hover-shadow);
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+    line-height:1.5;
+    max-width:200px;
+  }
+  .portrait-tag b{
+    display:block;font-family:'Fraunces',serif;font-size:15px;font-weight:600;font-style:normal;
+    color:var(--ink);margin-bottom:2px;
+  }
+  .portrait-tag .loc{color:var(--sage);}
+
+  @keyframes riseIn{
+    from{opacity:0;transform:translateY(16px);}
+    to{opacity:1;transform:translateY(0);}
+  }
+
+  /* ---------- SECTION SHELL ---------- */
+  section{padding:108px 0;}
+  .section-head{
+    margin-bottom:56px;
+    max-width:640px;
+  }
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;letter-spacing:0.08em;text-transform:uppercase;
+    color:var(--sage);margin-bottom:14px;display:block;
+  }
+  .section-head h2{
+    font-size:clamp(28px,3.4vw,40px);
+    line-height:1.15;
+  }
+  .section-head p{
+    color:var(--ink-soft);font-size:16.5px;margin-top:14px;
+  }
+
+  .reveal{
+    opacity:0;transform:translateY(28px);
+    transition:opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1);
+  }
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  /* ---------- ABOUT ---------- */
+  .about{
+    background:var(--paper-warm);
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+  }
+  .about-grid{
+    display:grid;grid-template-columns:0.9fr 1.1fr;gap:72px;
+  }
+  .about-text p{
+    font-size:17px;color:var(--ink-soft);margin-bottom:18px;
+  }
+  .about-text p:first-child{
+    font-family:'Fraunces',serif;font-size:23px;font-weight:400;color:var(--ink);line-height:1.4;
+    margin-bottom:24px;
+  }
+  .stack-list{
+    display:flex;flex-direction:column;gap:0;
+    border-top:1px solid var(--line);
+  }
+  .stack-row{
+    display:grid;grid-template-columns:120px 1fr;
+    gap:24px;
+    padding:22px 0;
+    border-bottom:1px solid var(--line);
+    align-items:baseline;
+  }
+  .stack-row .layer-name{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12.5px;letter-spacing:0.04em;
+    color:var(--rust-deep);text-transform:uppercase;
+    padding-top:3px;
+  }
+  .stack-row .layer-items{
+    display:flex;flex-wrap:wrap;gap:8px;
+  }
+  .chip{
+    font-size:13.5px;font-weight:500;
+    padding:6px 13px;border-radius:100px;
+    background:var(--card);border:1px solid var(--line);
+    color:var(--ink-soft);
+    transition:border-color .2s ease, color .2s ease, transform .2s ease;
+  }
+  .chip:hover{border-color:var(--rust);color:var(--ink);transform:translateY(-1px);}
+
+  /* ---------- EXPERIENCE ---------- */
+  .exp-card{
+    display:grid;grid-template-columns:200px 1fr;
+    gap:40px;
+    padding:36px 0;
+    border-top:1px solid var(--line);
+  }
+  .exp-card:last-child{border-bottom:1px solid var(--line);}
+  .exp-period{
+    font-family:'JetBrains Mono',monospace;
+    font-size:13px;color:var(--sage);
+    padding-top:4px;
+  }
+  .exp-role{font-size:21px;font-weight:600;margin-bottom:4px;}
+  .exp-org{
+    font-size:14.5px;color:var(--rust-deep);font-weight:600;margin-bottom:16px;
+    display:flex;align-items:center;gap:8px;
+  }
+  .exp-list{list-style:none;display:flex;flex-direction:column;gap:10px;}
+  .exp-list li{
+    position:relative;padding-left:20px;color:var(--ink-soft);font-size:15.5px;
+  }
+  .exp-list li::before{
+    content:'';position:absolute;left:0;top:9px;width:7px;height:1.5px;background:var(--rust);
+  }
+
+  /* ---------- PROJECTS ---------- */
+  .proj-filters{
+    display:flex;flex-wrap:wrap;gap:10px;margin-bottom:40px;
+  }
+  .filter-chip{
+    font-family:'Inter',sans-serif;font-size:13.5px;font-weight:600;
+    padding:9px 18px;border-radius:100px;
+    background:var(--card);border:1.5px solid var(--line);color:var(--ink-soft);
+    cursor:pointer;transition:all .2s ease;
+  }
+  .filter-chip:hover{border-color:var(--rust);color:var(--ink);}
+  .filter-chip.active{background:var(--ink);border-color:var(--ink);color:var(--paper);}
+
+  .projects-grid{
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:24px;
+  }
+  .proj{
+    position:relative;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:18px;
+    overflow:hidden;
+    transition:transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease, border-color .35s ease, opacity .3s ease;
+    display:flex;flex-direction:column;
+  }
+  .proj.hidden{display:none;}
+  .proj:hover{
+    transform:translateY(-6px);
+    box-shadow:0 24px 48px -16px var(--card-hover-shadow);
+    border-color:#CFC7B6;
+  }
+  .proj-visual{
+    height:160px;
+    display:flex;align-items:center;justify-content:center;
+    border-bottom:1px solid var(--line);
+    overflow:hidden;
+    position:relative;
+    transition:background .35s ease;
+  }
+  .proj-svg{width:78%;height:78%;transition:transform .4s cubic-bezier(.2,.8,.2,1);}
+  .proj:hover .proj-svg{transform:scale(1.05) translateY(-2px);}
+  .proj-body{
+    padding:28px 30px 30px;
+    position:relative;
+    flex:1;
+    display:flex;flex-direction:column;
+  }
+  .proj-top{
+    display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:12px;
+    padding-right:44px;
+  }
+  .proj-name{font-size:20px;font-weight:600;}
+  .proj-status{
+    font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.04em;
+    text-transform:uppercase;color:var(--sage);
+    background:var(--sage-pale);padding:5px 11px;border-radius:100px;
+    white-space:nowrap;margin-top:2px;
+    flex-shrink:0;
+  }
+  .proj-status.live{color:var(--rust-deep);background:#F4DECE;}
+  html[data-theme="dark"] .proj-status.live{background:#3A2A1E;}
+  .proj-desc{color:var(--ink-soft);font-size:14.5px;margin-bottom:18px;flex:1;}
+  .proj-layers{display:flex;flex-wrap:wrap;gap:7px;align-items:center;}
+  .layer-pill{
+    font-family:'JetBrains Mono',monospace;font-size:11.5px;
+    padding:5px 10px;border-radius:7px;
+    background:var(--paper-warm);color:var(--ink-soft);
+    border:1px solid var(--line);
+  }
+  .proj-link{
+    position:absolute;top:28px;right:30px;
+    width:36px;height:36px;border-radius:50%;
+    border:1.5px solid var(--line);
+    background:var(--card);
+    display:flex;align-items:center;justify-content:center;
+    transition:background .2s ease, border-color .2s ease, transform .2s ease;
+    z-index:2;
+  }
+  .proj-link:hover{background:var(--ink);border-color:var(--ink);transform:rotate(45deg);}
+  .proj-link:hover svg{stroke:var(--paper);}
+  .proj-link svg{width:15px;height:15px;stroke:var(--ink);transition:stroke .2s ease;}
+
+  /* ---------- CERTS + EDU ---------- */
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:56px;}
+  .list-card{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;padding:36px;
+  }
+  .list-card h3{
+    font-size:20px;margin-bottom:24px;display:flex;align-items:center;gap:10px;
+  }
+  .list-card h3 .ico{color:var(--rust);}
+  .edu-item{padding:16px 0;border-bottom:1px solid var(--line);}
+  .edu-item:last-child{border-bottom:none;padding-bottom:0;}
+  .edu-item:first-child{padding-top:0;}
+  .edu-degree{font-weight:600;font-size:15.5px;margin-bottom:3px;}
+  .edu-meta{
+    font-size:13.5px;color:var(--ink-soft);
+    display:flex;justify-content:space-between;gap:12px;
+  }
+  .edu-meta .yr{font-family:'JetBrains Mono',monospace;color:var(--sage);white-space:nowrap;}
+  .cert-item{
+    display:flex;align-items:flex-start;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);
+  }
+  .cert-item:last-child{border-bottom:none;padding-bottom:0;}
+  .cert-item:first-child{padding-top:0;}
+  .cert-dot{
+    width:6px;height:6px;border-radius:50%;background:var(--rust);margin-top:8px;flex-shrink:0;
+  }
+  .cert-name{font-size:15px;font-weight:500;}
+  .cert-org{font-size:13px;color:var(--ink-soft);}
+
+  /* ---------- CONTACT ---------- */
+  .contact{
+    background:#1C1E22;
+    color:#FAF8F4;
+    border-radius:28px;
+    margin:0 32px;
+    padding:80px 64px;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+  }
+  .contact::before{
+    content:'';position:absolute;inset:0;
+    background:radial-gradient(ellipse at top right, rgba(193,96,46,0.25), transparent 60%);
+  }
+  .contact-inner{position:relative;z-index:1;max-width:600px;margin:0 auto;}
+  .contact h2{
+    color:#FAF8F4;font-size:clamp(30px,4vw,46px);margin-bottom:18px;
+  }
+  .contact h2 em{color:#E0875A;font-style:italic;font-weight:500;}
+  .contact p{color:#B8BBC0;font-size:16.5px;margin-bottom:36px;}
+  .contact-links{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+  .contact .btn-primary{background:#C1602E;color:#FAF8F4;}
+  .contact .btn-primary:hover{box-shadow:0 10px 28px rgba(193,96,46,0.35);}
+  .contact .btn-ghost{border-color:rgba(255,255,255,0.25);color:#FAF8F4;}
+  .contact .btn-ghost:hover{border-color:#FAF8F4;background:rgba(255,255,255,0.06);}
+
+  /* ---------- FOOTER ---------- */
+  footer{padding:48px 0 40px;}
+  .footer-inner{
+    display:flex;justify-content:space-between;align-items:center;
+    font-size:13.5px;color:var(--ink-soft);
+    flex-wrap:wrap;gap:12px;
+  }
+  .footer-inner a{color:var(--ink-soft);transition:color .2s ease;}
+  .footer-inner a:hover{color:var(--rust-deep);}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:860px){
+    .hero-grid{grid-template-columns:1fr;gap:48px;}
+    .hero{padding:140px 0 64px;}
+    .hero-portrait{order:-1;max-width:280px;margin:0 auto;}
+    .about-grid{grid-template-columns:1fr;gap:40px;}
+    .two-col{grid-template-columns:1fr;gap:32px;}
+    .exp-card{grid-template-columns:1fr;gap:10px;}
+    .stack-row{grid-template-columns:1fr;gap:8px;}
+    .nav-links{display:none;}
+    .contact{margin:0 16px;padding:56px 28px;}
+    section{padding:72px 0;}
+    .projects-grid{grid-template-columns:1fr;}
+  }
+  @media (max-width:520px){
+    .wrap{padding:0 20px;}
+    .hero h1{font-size:34px;}
+    .portrait-tag{max-width:160px;padding:11px 14px;font-size:11px;left:8px;bottom:-14px;}
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#top" class="nav-mark">Yashini<span class="dot">.</span>dev</a>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
+    </div>
+    <div class="nav-right">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" type="button">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      </button>
+      <a class="nav-cta" href="mailto:yashininethma2002@gmail.com">Get in touch</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="hero-eyebrow">Gampaha, Sri Lanka · Open to opportunities</span>
+      <h1>Building software<br>from <em>pixel</em> to <em>database</em>.</h1>
+      <p class="hero-sub">I'm Yashini — a Computer Science undergraduate and full-stack engineer who designs interfaces in Figma, builds them in React, and backs them with Spring Boot and SQL that actually hold up under load.</p>
+      <div class="hero-actions">
+        <a href="#projects" class="btn btn-primary">View my work →</a>
+        <a href="#contact" class="btn btn-ghost">Let's talk</a>
+      </div>
+    </div>
+    <div class="hero-portrait">
+      <div class="portrait-frame">
+        <img src="profile-optimized.jpg" alt="Portrait of Yashini Weerasekara">
+      </div>
+      <div class="portrait-tag">
+        <b>Yashini Weerasekara</b>
+        <span class="loc">Full-Stack Engineer</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="about" id="about">
+  <div class="wrap about-grid">
+    <div class="about-text reveal">
+      <p>I bridge intuitive design and resilient backend logic — end to end, every time.</p>
+      <p>I'm currently completing my Bachelor's in Computer Science at the University of Colombo School of Computing, while working hands-on as a Software Engineer Intern at Electricity Distribution Lanka. Across both, the thread is the same: I like owning a feature from wireframe to deployment, not just one layer of it.</p>
+      <p>Outside of code, I hold a Diploma in English Language and Literature — which shows up in how I write documentation, name things, and talk to the people who use what I build.</p>
+    </div>
+    <div class="reveal">
+      <div class="stack-list">
+        <div class="stack-row">
+          <span class="layer-name">Design</span>
+          <div class="layer-items">
+            <span class="chip">Figma</span>
+            <span class="chip">UI/UX</span>
+          </div>
+        </div>
+        <div class="stack-row">
+          <span class="layer-name">Frontend</span>
+          <div class="layer-items">
+            <span class="chip">React.js</span>
+            <span class="chip">Next.js</span>
+            <span class="chip">TypeScript</span>
+            <span class="chip">Tailwind CSS</span>
+            <span class="chip">Bootstrap</span>
+          </div>
+        </div>
+        <div class="stack-row">
+          <span class="layer-name">Backend</span>
+          <div class="layer-items">
+            <span class="chip">Spring Boot</span>
+            <span class="chip">Node.js</span>
+            <span class="chip">ASP.NET Core</span>
+            <span class="chip">PHP</span>
+            <span class="chip">Java</span>
+            <span class="chip">C#</span>
+            <span class="chip">Python</span>
+          </div>
+        </div>
+        <div class="stack-row">
+          <span class="layer-name">Data</span>
+          <div class="layer-items">
+            <span class="chip">Oracle</span>
+            <span class="chip">PostgreSQL</span>
+            <span class="chip">MongoDB</span>
+            <span class="chip">SQLite</span>
+            <span class="chip">Informix</span>
+          </div>
+        </div>
+        <div class="stack-row">
+          <span class="layer-name">Ops &amp; QA</span>
+          <div class="layer-items">
+            <span class="chip">Apache JMeter</span>
+            <span class="chip">Postman</span>
+            <span class="chip">Wildfly</span>
+            <span class="chip">Nginx</span>
+            <span class="chip">Git/GitHub</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Experience</span>
+      <h2>Where I've put this stack to work</h2>
+    </div>
+
+    <div class="exp-card reveal">
+      <span class="exp-period">Nov 2025 — May 2026</span>
+      <div>
+        <div class="exp-role">Software Engineer Intern</div>
+        <div class="exp-org">Electricity Distribution Lanka (EDL)</div>
+        <ul class="exp-list">
+          <li>Developing and maintaining full-stack enterprise modules — React.js on the front end, Spring Boot powering secure backend services.</li>
+          <li>Managing complex, mixed data environments across Oracle, PostgreSQL, and Informix to keep data integrity and performance intact.</li>
+          <li>Running load testing and performance analysis with Apache JMeter to keep systems stable under real traffic.</li>
+          <li>Deploying with Wildfly and Nginx, with strict version control discipline through GitHub.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects" style="background:var(--paper-warm);border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Selected Projects</span>
+      <h2>Seven problems, seven full stacks</h2>
+      <p>Each one designed, built, and shipped end to end — front end, back end, and the database holding it together.</p>
+    </div>
+
+    <div class="proj-filters reveal" id="projFilters">
+      <button class="filter-chip active" data-filter="all">All</button>
+      <button class="filter-chip" data-filter="React.js">React.js</button>
+      <button class="filter-chip" data-filter="Node.js">Node.js</button>
+      <button class="filter-chip" data-filter="MongoDB">MongoDB</button>
+      <button class="filter-chip" data-filter="C#">C#</button>
+      <button class="filter-chip" data-filter="PHP">PHP</button>
+      <button class="filter-chip" data-filter="Flutter">Flutter</button>
+    </div>
+
+    <div class="projects-grid" id="projectsGrid">
+
+      <article class="proj reveal" data-stack="Next.js,Node.js,MongoDB Atlas,Machine Learning">
+        <div class="proj-visual" style="background:linear-gradient(135deg,var(--sage-pale),var(--paper-warm));">
+          <svg viewBox="0 0 240 160" class="proj-svg">
+            <circle cx="120" cy="95" r="52" fill="none" stroke="var(--line)" stroke-width="10"/>
+            <path d="M120 95 m0 -52 a52 52 0 0 1 36.8 88.8" fill="none" stroke="var(--rust)" stroke-width="10" stroke-linecap="round"/>
+            <circle cx="120" cy="95" r="5" fill="var(--ink)"/>
+            <line x1="120" y1="95" x2="146" y2="68" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/>
+            <path d="M40 130 h28 l10 -22 12 38 10 -50 8 34 h32" fill="none" stroke="var(--sage)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="proj-body">
+          <a class="proj-link" href="https://github.com/Yashini2002/AutoSense.git" target="_blank" rel="noopener" aria-label="View AutoSense on GitHub"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+          <div class="proj-top">
+            <span class="proj-name">AutoSense</span>
+            <span class="proj-status live">Ongoing</span>
+          </div>
+          <p class="proj-desc">An AI-powered vehicle diagnostic system that predicts mechanical failures and surfaces real-time vehicle health scores using machine learning.</p>
+          <div class="proj-layers">
+            <span class="layer-pill">Next.js</span>
+            <span class="layer-pill">Node.js</span>
+            <span class="layer-pill">MongoDB Atlas</span>
+            <span class="layer-pill">Machine Learning</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="proj reveal" data-stack="React.js,Node.js,MongoDB">
+        <div class="proj-visual" style="background:linear-gradient(135deg,var(--tint-rose),var(--paper-warm));">
+          <svg viewBox="0 0 240 160" class="proj-svg">
+            <circle cx="120" cy="48" r="16" fill="none" stroke="var(--ink)" stroke-width="4"/>
+            <path d="M88 130 l4 -38 a28 22 0 0 1 56 0 l4 38z" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M70 60 a50 50 0 0 0 0 60" fill="none" stroke="var(--rust)" stroke-width="2.5" stroke-dasharray="4 5"/>
+            <path d="M170 60 a50 50 0 0 1 0 60" fill="none" stroke="var(--rust)" stroke-width="2.5" stroke-dasharray="4 5"/>
+            <path d="M64 60 l6 -6 M64 120 l6 6 M176 60 l-6 -6 M176 120 l-6 6" stroke="var(--rust)" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="68" cy="90" r="3" fill="var(--sage)"/>
+            <circle cx="172" cy="90" r="3" fill="var(--sage)"/>
+          </svg>
+        </div>
+        <div class="proj-body">
+          <a class="proj-link" href="https://github.com/Yashini2002/snuglook.git" target="_blank" rel="noopener" aria-label="View Snug Look on GitHub"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+          <div class="proj-top">
+            <span class="proj-name">Snug Look</span>
+            <span class="proj-status live">Ongoing</span>
+          </div>
+          <p class="proj-desc">A virtual fitting and online shopping platform — users build a personalised avatar and try on clothes in 3D before buying.</p>
+          <div class="proj-layers">
+            <span class="layer-pill">React.js</span>
+            <span class="layer-pill">Node.js</span>
+            <span class="layer-pill">MongoDB</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="proj reveal" data-stack="C#,SQLite">
+        <div class="proj-visual" style="background:linear-gradient(135deg,var(--sage-pale),var(--paper-warm));">
+          <svg viewBox="0 0 240 160" class="proj-svg">
+            <path d="M120 130 v-40" stroke="var(--sage)" stroke-width="5" stroke-linecap="round"/>
+            <path d="M120 105 q-22 -6 -28 -28" fill="none" stroke="var(--sage)" stroke-width="5" stroke-linecap="round"/>
+            <path d="M120 90 q24 -4 30 -24" fill="none" stroke="var(--rust)" stroke-width="5" stroke-linecap="round"/>
+            <ellipse cx="120" cy="132" rx="46" ry="9" fill="none" stroke="var(--ink)" stroke-width="3.5"/>
+            <circle cx="65" cy="55" r="13" fill="none" stroke="var(--line)" stroke-width="3"/>
+            <circle cx="180" cy="45" r="9" fill="none" stroke="var(--line)" stroke-width="3"/>
+            <path d="M50 45 a15 15 0 0 1 30 0" fill="none" stroke="var(--line)" stroke-width="2" stroke-dasharray="2 4"/>
+          </svg>
+        </div>
+        <div class="proj-body">
+          <a class="proj-link" href="https://github.com/Yashini2002/SmartGardeningAssistant.git" target="_blank" rel="noopener" aria-label="View Smart Gardening Assistant on GitHub"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+          <div class="proj-top">
+            <span class="proj-name">Smart Gardening Assistant</span>
+            <span class="proj-status live">Ongoing</span>
+          </div>
+          <p class="proj-desc">A growth-tracking app for home gardeners, with step-by-step plant care routines, filtering algorithms, and personalised plant data management.</p>
+          <div class="proj-layers">
+            <span class="layer-pill">C#</span>
+            <span class="layer-pill">ASP.NET Core MVC</span>
+            <span class="layer-pill">SQLite</span>
+            <span class="layer-pill">Bootstrap 5</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="proj reveal" data-stack="React.js,TypeScript,Tailwind CSS,Node.js,MongoDB">
+        <div class="proj-visual" style="background:linear-gradient(135deg,var(--tint-blue),var(--paper-warm));">
+          <svg viewBox="0 0 240 160" class="proj-svg">
+            <line x1="35" y1="55" x2="205" y2="55" stroke="var(--ink-soft)" stroke-width="2"/>
+            <line x1="35" y1="95" x2="205" y2="95" stroke="var(--ink-soft)" stroke-width="2"/>
+            <line x1="35" y1="135" x2="205" y2="135" stroke="var(--ink-soft)" stroke-width="2"/>
+            <rect x="65" y="40" width="30" height="30" rx="5" fill="var(--card)" stroke="var(--rust)" stroke-width="3"/>
+            <rect x="140" y="80" width="30" height="30" rx="5" fill="var(--card)" stroke="var(--sage)" stroke-width="3"/>
+            <circle cx="105" cy="135" r="15" fill="var(--card)" stroke="var(--ink)" stroke-width="3"/>
+            <circle cx="35" cy="55" r="4" fill="var(--ink)"/>
+            <circle cx="35" cy="95" r="4" fill="var(--ink)"/>
+            <circle cx="35" cy="135" r="4" fill="var(--ink)"/>
+          </svg>
+        </div>
+        <div class="proj-body">
+          <a class="proj-link" href="https://github.com/Yashini2002/qulearn-frontend.git" target="_blank" rel="noopener" aria-label="View QuLearn on GitHub"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+          <div class="proj-top">
+            <span class="proj-name">QuLearn</span>
+            <span class="proj-status">2025</span>
+          </div>
+          <p class="proj-desc">An educational platform built around a client-side quantum circuit simulator, paired with a course engine and gamification to keep learners engaged.</p>
+          <div class="proj-layers">
+            <span class="layer-pill">React.js</span>
+            <span class="layer-pill">TypeScript</span>
+            <span class="layer-pill">Tailwind CSS</span>
+            <span class="layer-pill">Node.js</span>
+            <span class="layer-pill">MongoDB</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="proj reveal" data-stack="Flutter,Dart,Firebase">
+        <div class="proj-visual" style="background:linear-gradient(135deg,var(--tint-blue),var(--paper-warm));">
+          <svg viewBox="0 0 240 160" class="proj-svg">
+            <rect x="60" y="35" width="120" height="90" rx="10" fill="var(--card)" stroke="var(--ink)" stroke-width="3.5"/>
+            <text x="120" y="72" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" fill="var(--ink-soft)">7 × 8 = ?</text>
+            <circle cx="90" cy="100" r="11" fill="none" stroke="var(--line)" stroke-width="3"/>
+            <text x="90" y="105" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="var(--ink-soft)">A</text>
+            <circle cx="120" cy="100" r="11" fill="var(--rust)" stroke="var(--rust)" stroke-width="3"/>
+            <path d="M114 100 l4 4 8 -9" fill="none" stroke="var(--paper)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="150" cy="100" r="11" fill="none" stroke="var(--line)" stroke-width="3"/>
+            <text x="150" y="105" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="var(--ink-soft)">C</text>
+            <path d="M40 60 l8 8-8 8M200 60 l-8 8 8 8" stroke="var(--sage)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          </svg>
+        </div>
+        <div class="proj-body">
+          <a class="proj-link" href="https://github.com/Yashini2002/IQ_Zone.git" target="_blank" rel="noopener" aria-label="View IQZone on GitHub"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+          <div class="proj-top">
+            <span class="proj-name">IQZone</span>
+            <span class="proj-status">2025</span>
+          </div>
+          <p class="proj-desc">A fun educational quiz app for children, with grade-based quizzes, instant feedback, and progress tracking to keep young learners motivated.</p>
+          <div class="proj-layers">
+            <span class="layer-pill">Flutter</span>
+            <span class="layer-pill">Dart</span>
+            <span class="layer-pill">Firebase</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="proj reveal" data-stack="PHP,MySQL,JavaScript">
+        <div class="proj-visual" style="background:linear-gradient(135deg,var(--tint-rose),var(--paper-warm));">
+          <svg viewBox="0 0 240 160" class="proj-svg">
+            <path d="M30 110 q90 -70 180 0" fill="none" stroke="var(--line)" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="30" cy="110" r="7" fill="var(--ink)"/>
+            <circle cx="120" cy="62" r="7" fill="var(--rust)"/>
+            <circle cx="210" cy="110" r="7" fill="var(--sage)"/>
+            <path d="M120 62 v-22" stroke="var(--rust)" stroke-width="3" stroke-dasharray="2 3"/>
+            <path d="M108 30 l12 -14 12 14 z" fill="var(--rust)"/>
+          </svg>
+        </div>
+        <div class="proj-body">
+          <a class="proj-link" href="https://github.com/Yashini2002/Traventure.git" target="_blank" rel="noopener" aria-label="View Traventure on GitHub"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+          <div class="proj-top">
+            <span class="proj-name">Traventure</span>
+            <span class="proj-status">2024</span>
+          </div>
+          <p class="proj-desc">A trip-planning tool that streamlines train travel across Sri Lanka, architected and coded from the ground up.</p>
+          <div class="proj-layers">
+            <span class="layer-pill">PHP</span>
+            <span class="layer-pill">MySQL</span>
+            <span class="layer-pill">JavaScript</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="proj reveal" data-stack="React.js,Node.js,MongoDB">
+        <div class="proj-visual" style="background:linear-gradient(135deg,var(--sage-pale),var(--paper-warm));">
+          <svg viewBox="0 0 240 160" class="proj-svg">
+            <path d="M120 115 c-30 -22 -46 -38 -46 -60 a22 22 0 0 1 46 -10 a22 22 0 0 1 46 10 c0 22 -16 38 -46 60z" fill="none" stroke="var(--rust)" stroke-width="4"/>
+            <circle cx="95" cy="60" r="7" fill="none" stroke="var(--ink)" stroke-width="3"/>
+            <circle cx="120" cy="48" r="7" fill="none" stroke="var(--ink)" stroke-width="3"/>
+            <circle cx="145" cy="60" r="7" fill="none" stroke="var(--ink)" stroke-width="3"/>
+            <ellipse cx="120" cy="78" rx="13" ry="10" fill="none" stroke="var(--ink)" stroke-width="3"/>
+            <path d="M70 130 h100" stroke="var(--line)" stroke-width="3" stroke-dasharray="4 5"/>
+          </svg>
+        </div>
+        <div class="proj-body">
+          <a class="proj-link" href="https://github.com/Yashini2002/Drpet.git" target="_blank" rel="noopener" aria-label="View Dr. Pet on GitHub"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+          <div class="proj-top">
+            <span class="proj-name">Dr. Pet</span>
+            <span class="proj-status">2024</span>
+          </div>
+          <p class="proj-desc">A full-stack pet care app that keeps health records and appointments in one place, built to simplify everyday care for owners.</p>
+          <div class="proj-layers">
+            <span class="layer-pill">React.js</span>
+            <span class="layer-pill">Node.js</span>
+            <span class="layer-pill">MongoDB</span>
+          </div>
+        </div>
+      </article>
+
+
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Education &amp; Certifications</span>
+      <h2>The record so far</h2>
+    </div>
+
+    <div class="two-col">
+      <div class="list-card reveal">
+        <h3><span class="ico">◆</span> Education</h3>
+
+        <div class="edu-item">
+          <div class="edu-degree">Bachelor of Computer Science</div>
+          <div class="edu-meta"><span>University of Colombo School of Computing</span><span class="yr">Present</span></div>
+        </div>
+        <div class="edu-item">
+          <div class="edu-degree">Diploma in English Language &amp; Literature</div>
+          <div class="edu-meta"><span>Aquinas College of Higher Studies</span><span class="yr">2022–25</span></div>
+        </div>
+        <div class="edu-item">
+          <div class="edu-degree">National Diploma in ICT</div>
+          <div class="edu-meta"><span>Nenasala ICT Center, Gampaha</span><span class="yr">2022–23</span></div>
+        </div>
+        <div class="edu-item">
+          <div class="edu-degree">G.C.E. Advanced Level</div>
+          <div class="edu-meta"><span>Rathnavali Balika Vidyalaya, Gampaha</span><span class="yr">2021</span></div>
+        </div>
+        <div class="edu-item">
+          <div class="edu-degree">G.C.E. Ordinary Level</div>
+          <div class="edu-meta"><span>Rathnavali Balika Vidyalaya, Gampaha</span><span class="yr">2018</span></div>
+        </div>
+      </div>
+
+      <div class="list-card reveal">
+        <h3><span class="ico">◆</span> Certifications</h3>
+        <div class="cert-item">
+          <span class="cert-dot"></span>
+          <div>
+            <div class="cert-name">API Beginner Learning Path</div>
+            <div class="cert-org">Postman Academy</div>
+          </div>
+        </div>
+        <div class="cert-item">
+          <span class="cert-dot"></span>
+          <div>
+            <div class="cert-name">Python for Beginners</div>
+            <div class="cert-org">University of Moratuwa</div>
+          </div>
+        </div>
+        <div class="cert-item">
+          <span class="cert-dot"></span>
+          <div>
+            <div class="cert-name">Machine Learning Foundations</div>
+            <div class="cert-org">AWS</div>
+          </div>
+        </div>
+        <div class="cert-item">
+          <span class="cert-dot"></span>
+          <div>
+            <div class="cert-name">Cloud Computing Foundations</div>
+            <div class="cert-org">AWS</div>
+          </div>
+        </div>
+
+        <h3 style="margin-top:32px;"><span class="ico">◆</span> Languages</h3>
+        <div class="cert-item">
+          <span class="cert-dot"></span>
+          <div><div class="cert-name">English</div></div>
+        </div>
+        <div class="cert-item">
+          <span class="cert-dot"></span>
+          <div><div class="cert-name">Sinhala</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact reveal">
+      <div class="contact-inner">
+        <h2>Have something to <em>build</em>?</h2>
+        <p>I'm open to internships, collaborations, and full-stack roles where I can take a feature from a Figma frame to a live, load-tested deployment.</p>
+        <div class="contact-links">
+          <a class="btn btn-primary" href="mailto:yashininethma2002@gmail.com">yashininethma2002@gmail.com</a>
+          <!-- <a class="btn btn-ghost" href="tel:+94705815615">+94 70 581 5615</a> -->
+          <a class="btn btn-ghost" href="Yashini_Weerasekara_CV.pdf" download>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download CV
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span>© 2026 Yashini Weerasekara</span>
+    <span style="display:flex;gap:20px;">
+      <a href="https://www.linkedin.com/in/yashini-weerasekara-a5b8b7337" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:yashininethma2002@gmail.com">Email</a>
+    </span>
+  </div>
+</footer>
+
+<script>
+  // Project filters
+  const filterChips = document.querySelectorAll('.filter-chip');
+  const projectCards = document.querySelectorAll('#projectsGrid .proj');
+  filterChips.forEach(chip => {
+    chip.addEventListener('click', () => {
+      filterChips.forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      const filter = chip.getAttribute('data-filter');
+      projectCards.forEach(card => {
+        const stack = card.getAttribute('data-stack') || '';
+        const match = filter === 'all' || stack.split(',').includes(filter);
+        card.classList.toggle('hidden', !match);
+      });
+    });
+  });
+
+  // Theme toggle
+  const themeToggle = document.getElementById('themeToggle');
+  const root = document.documentElement;
+  themeToggle.addEventListener('click', () => {
+    const isDark = root.getAttribute('data-theme') === 'dark';
+    if(isDark){
+      root.removeAttribute('data-theme');
+      try{ localStorage.setItem('yw-theme','light'); }catch(e){}
+    } else {
+      root.setAttribute('data-theme','dark');
+      try{ localStorage.setItem('yw-theme','dark'); }catch(e){}
+    }
+  });
+
+  // Nav background on scroll
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 12);
+  });
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  revealEls.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
